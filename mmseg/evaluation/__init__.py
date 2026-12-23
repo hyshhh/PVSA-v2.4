@@ -1,4 +1,3 @@
-# Copyright (c) OpenMMLab. All rights reserved.
-from .metrics import CityscapesMetric, DepthMetric, IoUMetric
+from .metrics import IoUMetric
 
-__all__ = ['IoUMetric', 'CityscapesMetric', 'DepthMetric']
+__all__ = ['IoUMetric']

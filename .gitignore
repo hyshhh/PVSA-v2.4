@@ -1,0 +1,21 @@
+# Python / build outputs
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+*.o
+build/
+.cache/
+
+# Training and deployment outputs
+work_dirs/
+outputs/
+logs/
+*.pth
+*.pt
+*.engine
+
+# Local-only files
+.vscode/
+_backup/
+plan.md

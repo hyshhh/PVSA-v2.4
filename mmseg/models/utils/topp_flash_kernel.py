@@ -88,13 +88,21 @@ def can_run_topp_route_cuda(query: Tensor, key: Tensor, topk: int) -> bool:
 
 
 def warn_topp_route_cuda_fallback(reason: str) -> None:
+    """Report a route-kernel failure.
+
+    Deployment sets ``PVSA_TOPP_FLASH_STRICT_CUDA=1`` because a PyTorch
+    fallback is not allowed inside the fixed-shape CUDA Graph path.
+    Training keeps ``topp_flash_backend=None`` and never reaches this helper.
+    """
     global _ROUTE_CUDA_FALLBACK_WARNED
+    if _strict_cuda_backend():
+        raise RuntimeError(
+            'PVSA strict CUDA deployment rejected route fallback: ' + reason)
     if _ROUTE_CUDA_FALLBACK_WARNED:
         return
     warnings.warn(
         f'topp route CUDA path failed; fallback to torch route. {reason}')
     _ROUTE_CUDA_FALLBACK_WARNED = True
-
 
 def consume_topp_kernel_timing(label: str) -> Optional[float]:
     return _LAST_KERNEL_TIMINGS.pop(label, None)
