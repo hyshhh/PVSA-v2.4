@@ -1,0 +1,16 @@
+# Jetson AGX Orin / JetPack 5.x runtime dependencies.
+# Install the Jetson-compatible PyTorch wheel supplied by NVIDIA separately.
+# OpenCV is provided by JetPack's system package (python3-opencv); setup uses
+# --system-site-packages so the venv can import it. Do not pip-replace torch.
+mmengine>=0.10,<1.0
+mmcv-lite>=2.0,<2.2
+timm==0.6.13
+einops>=0.6
+fairscale>=0.4
+numpy<2
+Pillow>=8
+matplotlib>=3.3,<4
+prettytable>=3
+packaging>=21
+scipy>=1.8
+ninja>=1.10

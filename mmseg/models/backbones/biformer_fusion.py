@@ -1,6 +1,7 @@
 from mmseg.registry import MODELS
 import torch
 import torch.nn as nn
+import matplotlib.pyplot as plt
 from torch.nn.utils.fusion import fuse_conv_bn_eval
 from .bi_topp_vote import VTFormer
 from ..utils import top_p_bra as _tpb
@@ -8,6 +9,10 @@ from ..utils.topp_flash_kernel import _load_cuda_extension
 from timm.models.layers import LayerNorm2d
 from mmengine.runner import load_checkpoint
 import os
+import warnings
+import numpy as np
+import cv2
+from PIL import Image
 import torch.nn.functional as F
 
 
@@ -326,11 +331,6 @@ class BiFormer_fusion(VTFormer):
         out_size: 上采样到的空间尺寸 (H, W)，None 表示不变
         channel_reduce: 通道聚合方式
         """
-
-        import cv2
-        import matplotlib.pyplot as plt
-        import numpy as np
-        from PIL import Image
 
         # ---------- 1. 维度统一 ----------
         if feature_map.dim() == 4:

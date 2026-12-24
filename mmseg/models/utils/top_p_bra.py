@@ -2,6 +2,8 @@ import os
 import warnings
 from typing import Dict, Optional, Tuple
 
+import cv2
+import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import torch.nn as nn
@@ -213,7 +215,6 @@ def _log_topp_stage_debug(stage: str, path: str, x, q_pix, kv_pix,
 # ---------------------------------------------------------------------------
 
 def overlay_topk_attn_block_no_heatmap(img, topk_score, topk_index, total_patches, dark_ratio=0.3):
-    import cv2
     if isinstance(img, str):
         img = cv2.imread(img)
 
@@ -249,7 +250,6 @@ def overlay_topk_attn_block_no_heatmap(img, topk_score, topk_index, total_patche
 
 
 def overlay_attn_block(img, attn):
-    import cv2
     if isinstance(img, str):
         img = cv2.imread(img)
 

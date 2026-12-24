@@ -1,5 +1,4 @@
-# Python / build outputs
-.venv/
+# Python caches and build output
 __pycache__/
 *.py[cod]
 *.so
@@ -7,7 +6,9 @@ __pycache__/
 build/
 .cache/
 
-# Training and deployment outputs
+# Local environments and outputs
+.venv/
+.venv-orin/
 work_dirs/
 outputs/
 logs/
@@ -15,7 +16,10 @@ logs/
 *.pt
 *.engine
 
-# Local-only files
+# Local editor configuration
 .vscode/
-_backup/
-plan.md
+
+# Local-only notes and backups
+/_backup/
+/plan.md
+/.pytest_cache/

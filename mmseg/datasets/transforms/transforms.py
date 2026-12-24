@@ -16,11 +16,7 @@ from mmengine.utils import is_tuple_of
 from numpy import random
 from scipy.ndimage import gaussian_filter
 
-try:
-    from mmseg.datasets.dataset_wrappers import MultiImageMixDataset
-except ImportError:
-    # Only the standard image/annotation pipeline is kept in this branch.
-    MultiImageMixDataset = object
+from mmseg.datasets.dataset_wrappers import MultiImageMixDataset
 from mmseg.registry import TRANSFORMS
 
 try:
