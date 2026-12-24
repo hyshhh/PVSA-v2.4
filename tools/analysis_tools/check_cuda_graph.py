@@ -11,7 +11,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('config')
     parser.add_argument('checkpoint')
-    parser.add_argument('--input-size', type=int, nargs=2, default=(256, 256))
+    parser.add_argument('--input-size', type=int, nargs=2, default=(224, 224))
     parser.add_argument('--num-images', type=int, default=5)
     args = parser.parse_args()
 

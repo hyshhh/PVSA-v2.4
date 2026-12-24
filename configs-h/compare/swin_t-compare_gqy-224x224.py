@@ -12,7 +12,7 @@ custom_imports = dict(
 
 # 固定验证和测速输入尺寸；测速脚本也可以通过 --input-size 覆盖。
 model = dict(
-    data_preprocessor=dict(size=(256, 256)),
+    data_preprocessor=dict(size=(224, 224)),
     test_cfg=dict(mode='whole'))
 
 val_evaluator = dict(

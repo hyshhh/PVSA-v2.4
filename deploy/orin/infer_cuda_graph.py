@@ -43,8 +43,8 @@ def parse_args():
     parser.add_argument('--checkpoint', required=True)
     parser.add_argument('--input', required=True, help='image file or image directory')
     parser.add_argument('--output', default='outputs/orin_masks')
-    parser.add_argument('--height', type=int, default=256)
-    parser.add_argument('--width', type=int, default=256)
+    parser.add_argument('--height', type=int, default=224)
+    parser.add_argument('--width', type=int, default=224)
     parser.add_argument('--warmup', type=int, default=3)
     return parser.parse_args()
 
